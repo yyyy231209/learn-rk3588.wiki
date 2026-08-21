@@ -1,26 +1,25 @@
-# RK3588 开发教程 · Wiki
+# RK3588 开发教程
 
-> **Learn RK3588 — 从零到一的嵌入式 AI 视觉开发教程**
-> OpenCV / V4L2 / MPP 编解码 / Mali GPU OpenCL / NPU RKNN，六个可运行示例。
+本仓库用六个可运行示例介绍 OpenCV、V4L2、MPP 编解码、Mali GPU OpenCL 和 NPU RKNN。
 
 ---
 
-## 📑 本 Wiki 导航 / Wiki Navigation
+## 页面导航
 
 | 页面 | 内容 |
 |---|---|
-| [📚 学习路径 Learning-Path](Learning-Path) | 六篇教程讲什么、依赖关系、代码与文档位置 |
-| [🚀 快速开始 Quick-Start](Quick-Start) | 从开箱 RK3588 到按顺序跑通六个示例 |
-| [🖥️ 环境准备 Environment-Setup](Environment-Setup) | 板卡要求、系统镜像、每个示例的依赖表 |
-| [❓ 常见问题与排查 FAQ-and-Troubleshooting](FAQ-and-Troubleshooting) | 摄像头节点、编译报错、像素格式、OpenCL 链接、RKNN 推理错误 |
+| [学习路径](Learning-Path) | 六篇教程的内容、依赖关系、代码与文档位置 |
+| [快速开始](Quick-Start) | 六个示例的构建与运行顺序 |
+| [环境准备](Environment-Setup) | 板卡要求、系统镜像、每个示例的依赖表与安装命令 |
+| [常见问题与排查](FAQ-and-Troubleshooting) | 摄像头节点、编译报错、像素格式、OpenCL 链接、RKNN 推理错误 |
 
 > 内容以仓库 `docs/` 教程与 `examples/` 示例代码为准。
 
 ---
 
-## 这是什么 / What This Is
+## 仓库内容
 
-一套面向**小白友好**的 RK3588 开发教程：每个知识点配一篇图文教程 + 一个可独立编译运行的示例代码，从「读懂每一行代码」出发，真正让需要的人照着做就能复现。
+RK3588 嵌入式 AI 开发教程：每个主题配一篇教程文档（`docs/`）和一套可独立编译运行的示例代码（`examples/`），两者按编号一一对应。
 
 | 编号 | 主题 | 示例目录 |
 |---|---|---|
@@ -33,16 +32,16 @@
 
 ---
 
-## 学习路径 / Learning Path
+## 学习路径
 
-1. **入门**：`docs/01-opencv.md` → `docs/02-v4l2.md`，先把「图像从哪来」走通。
-2. **编解码**：`docs/03-mpp-decode.md` → `docs/04-mpp-encode.md`，理解 VPU 硬解硬编。
-3. **GPU/NPU**：`docs/05-opencl.md` → `docs/06-npu-rknn.md`，进入硬件加速核心。
-4. **进阶**：`docs/best-practices.md`（零拷贝、性能、踩坑合集）。
+1. 图像与采集：`docs/01-opencv.md` → `docs/02-v4l2.md`，说明图像处理和摄像头帧采集。
+2. 编解码：`docs/03-mpp-decode.md` → `docs/04-mpp-encode.md`，说明 VPU 硬件解码和编码。
+3. GPU/NPU：`docs/05-opencl.md` → `docs/06-npu-rknn.md`，学习 GPU 与 NPU 接口。
+4. 工程实践：`docs/best-practices.md`（常见问题与性能实践）。
 
 ---
 
-## 快速开始 / Quick Start
+## 快速开始
 
 以仓库 `README.md` 为准，示例均可在板端独立编译：
 
@@ -53,6 +52,6 @@ mkdir -p build && cd build && cmake .. && make -j
 
 ---
 
-## 许可 / License
+## 许可
 
-MIT。代码与文档可自由学习、复刻、修改，欢迎提交 Issue / PR。
+MIT。代码与文档可在许可证范围内学习、复刻和修改；问题与变更可通过 Issue 或 PR 提交。

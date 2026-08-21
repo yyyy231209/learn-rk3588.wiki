@@ -1,8 +1,8 @@
-# 常见问题与排查 · Wiki
+# 常见问题与排查
 
-> FAQ & Troubleshooting — camera nodes, build errors, MJPEG/pixel formats, OpenCL linking, and RKNN inference errors.
+问题按摄像头、编译、像素格式、OpenCL 和 RKNN 分类，建议先根据日志定位到对应环节。
 
-## 📷 摄像头节点 Camera Nodes
+## 摄像头节点
 
 | 现象 | 原因 | 解决 |
 | ---- | ---- | ---- |
@@ -14,7 +14,7 @@
 
 排查顺序：先 `v4l2-ctl --list-devices` 找到正确节点 → 再 `--list-formats-ext` 看支持格式 → 最后确认权限。
 
-## 🔧 编译报错 Build Errors
+## 编译报错
 
 | 现象 | 原因 | 解决 |
 | ---- | ---- | ---- |
@@ -27,7 +27,7 @@
 
 > 通用判断：报 `No such file` 是缺头文件（装 dev 包）；报 `undefined reference` 是缺库（补 `-l` 或 `pkg-config` 链接参数）。
 
-## 🎞️ MJPEG 与像素格式 MJPEG & Pixel Formats
+## MJPEG 与像素格式
 
 | 现象 | 原因 | 解决 |
 | ---- | ---- | ---- |
@@ -40,7 +40,7 @@
 
 > NV12 是「Y 平面 + 交错 UV 平面」，UV 每行是 `width` 字节；用 ffplay 预览时写 `-pixel_format nv12`，尺寸用程序打印的实际宽高。
 
-## 🖥️ OpenCL 链接 OpenCL Linking
+## OpenCL 链接
 
 | 现象 | 原因 | 解决 |
 | ---- | ---- | ---- |
@@ -53,7 +53,7 @@
 
 > 示例 05 的 `CMakeLists.txt` 已优先查找 `libmali-x11` 下的 `libOpenCL.so.1` 并设 RPATH，找不到才回退通用 OpenCL——板端运行务必走 Mali 库。
 
-## 🧠 RKNN 推理报错 RKNN Inference Errors
+## RKNN 推理报错
 
 | 现象 | 原因 | 解决 |
 | ---- | ---- | ---- |
@@ -65,6 +65,6 @@
 | 推理慢 / 没提速 | 走了 CPU 回退 / 非量化模型 | `rknn_set_core_mask` 指定 NPU 核心；确认 INT8 量化 |
 | 内存相关崩溃 | 输入尺寸与模型不符 | 用 `rknn_query` 返回的 `dims` 作为唯一真值 |
 
-> 记住分界：**NPU 只负责算特征图，把特征图还原成检测框（阈值、NMS、坐标还原）是 CPU 后处理的活**——报「没检测到」先查后处理，再查预处理。
+> NPU 负责计算特征图；阈值过滤、NMS 和坐标还原由 CPU 后处理完成。没有检测结果时，应分别检查后处理和预处理。
 
 **回首页**：[Home](Home)

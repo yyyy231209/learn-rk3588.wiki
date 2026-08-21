@@ -1,8 +1,8 @@
-# 环境准备 · Wiki
+# 环境准备
 
-> Environment Setup — board requirements, system image, and the dependency table for every example.
+本页说明开发板、系统镜像和各示例的依赖要求。
 
-## 🖥️ 开发板要求 Board Requirements
+## 开发板要求
 
 | 类别 | 要求 | 说明 |
 | ---- | ---- | ---- |
@@ -11,7 +11,7 @@
 | 散热 | 散热片 / 风扇 | 跑 05（GPU）、06（NPU）建议加装 |
 | 网络 | 有线 / Wi-Fi | 装依赖、SSH 登录需要 |
 
-## 💿 系统镜像 System Image
+## 系统镜像
 
 推荐使用 **Debian / Ubuntu 系统**（Rockchip 官方或板卡厂商提供的 SDK 镜像），内核必须带 RK3588 系列驱动，尤其要包含：
 
@@ -22,7 +22,7 @@
 
 烧录完成后用 `uname -a` 确认是 aarch64 内核，`lscpu` 能看到 8 核 ARM。
 
-## 📋 各示例依赖总表 Dependency Table
+## 各示例依赖总表
 
 | 示例 | 依赖 | 用途 | 安装方式 |
 | ---- | ---- | ---- | ---- |
@@ -33,7 +33,7 @@
 | 05 OpenCL | Mali 驱动（`libmali-x11/libOpenCL.so.1`）、`opencl-headers`、`clinfo` | GPU 并行计算 | 镜像自带 + `apt` |
 | 06 NPU RKNN | RKNN Runtime（`librknnrt.so` + `rknn_api.h`） | NPU 推理 | 官方 SDK deb 包 |
 
-## 🛠️ 安装命令 Install Commands
+## 安装命令
 
 ### 基础编译工具链（示例 01/03/04 通用）
 
@@ -65,7 +65,7 @@ MPP 在 Rockchip 官方镜像里通常自带，先验证头文件：
 ls /usr/include/rockchip/rk_mpi.h
 ```
 
-若不存在，则从 Rockchip 官方 MPP 源码编译安装（见各示例 README）。示例 04 额外装 `ffmpeg` 用于生成 / 校验测试流：
+若不存在，则按各示例 README 从 Rockchip 官方 MPP 源码编译安装。示例 04 还需要 `ffmpeg` 生成并校验测试流：
 
 ```bash
 sudo apt install -y ffmpeg
